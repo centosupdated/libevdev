@@ -1,6 +1,6 @@
 Name:           libevdev
-Version:        1.5.9
-Release:        5%{?dist}
+Version:        1.8.0
+Release:        1%{?dist}
 Summary:        Kernel Evdev Device Wrapper Library
 
 Group:          System Environment/Libraries
@@ -69,6 +69,9 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_bindir}/libevdev-tweak-device
 
 %changelog
+* Fri Nov 15 2019 Peter Hutterer <peter.hutterer@redhat.com> 1.8.0-1
+- libevdev 1.8.0 (#1728790)
+
 * Wed Oct 10 2018 Peter Hutterer <peter.hutterer@redhat.com> 1.5.9-5
 - Drop custom linker/compiler flags (#1630579)
 
