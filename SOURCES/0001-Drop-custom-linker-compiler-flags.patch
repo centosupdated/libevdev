@@ -1,4 +1,4 @@
-From 89020f74a8309c41b1211f45e05d5ec619004eb7 Mon Sep 17 00:00:00 2001
+From 1e6fbc0bd54a15849b89e3fb66825e6e504d041c Mon Sep 17 00:00:00 2001
 From: Peter Hutterer <peter.hutterer@who-t.net>
 Date: Fri, 15 Nov 2019 15:22:38 +1000
 Subject: [PATCH libevdev] configure.ac: drop the custom linker and compiler
@@ -18,10 +18,10 @@ Signed-off-by: Peter Hutterer <peter.hutterer@who-t.net>
  2 files changed, 2 insertions(+), 19 deletions(-)
 
 diff --git a/configure.ac b/configure.ac
-index b284acb..0d2eb9f 100644
+index 396dab9..711f7d4 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -56,16 +56,6 @@ LT_PREREQ([2.2])
+@@ -51,16 +51,6 @@ LT_PREREQ([2.2])
  LT_INIT
  LT_PATH_LD
  
@@ -35,10 +35,10 @@ index b284acb..0d2eb9f 100644
 -fi
 -AC_SUBST([GNU_LD_FLAGS], $with_ldflags)
 -
- AC_CHECK_LIB([m], [round])
- 
- PKG_PROG_PKG_CONFIG()
-@@ -87,14 +77,7 @@ if test "x$GCC" = "xyes"; then
+ case "${host_os}" in
+     freebsd*)
+ AC_SUBST([OS], [freebsd])
+@@ -91,14 +81,7 @@ if test "x$GCC" = "xyes"; then
  				-Wno-unused-parameter \
  				-Wstrict-prototypes \
  				-Wmissing-prototypes \
@@ -55,10 +55,10 @@ index b284acb..0d2eb9f 100644
  AC_SUBST([GCC_CFLAGS], $with_cflags)
  
 diff --git a/libevdev/Makefile.am b/libevdev/Makefile.am
-index f2757de..f6bee97 100644
+index 106cc31..80123fd 100644
 --- a/libevdev/Makefile.am
 +++ b/libevdev/Makefile.am
-@@ -20,7 +20,7 @@ libevdev_la_LDFLAGS = \
+@@ -22,7 +22,7 @@ libevdev_la_LDFLAGS = \
          $(AM_LDFLAGS) \
  	-version-info $(LIBEVDEV_LT_VERSION) \
  	-Wl,--version-script="$(srcdir)/libevdev.sym" \
@@ -68,5 +68,5 @@ index f2757de..f6bee97 100644
  EXTRA_libevdev_la_DEPENDENCIES = $(srcdir)/libevdev.sym
  
 -- 
-2.23.0
+2.31.1
 

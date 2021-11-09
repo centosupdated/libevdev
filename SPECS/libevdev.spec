@@ -1,5 +1,5 @@
 Name:           libevdev
-Version:        1.8.0
+Version:        1.10.0
 Release:        1%{?dist}
 Summary:        Kernel Evdev Device Wrapper Library
 
@@ -51,7 +51,7 @@ rm -f %{buildroot}%{_libdir}/*.la
 %ldconfig_scriptlets
 
 %files
-%doc COPYING 
+%doc COPYING
 %{_libdir}/libevdev.so.*
 
 %files devel
@@ -67,8 +67,13 @@ rm -f %{buildroot}%{_libdir}/*.la
 %{_bindir}/touchpad-edge-detector
 %{_bindir}/mouse-dpi-tool
 %{_bindir}/libevdev-tweak-device
+%{_mandir}/man1/touchpad-edge-detector.1*
+%{_mandir}/man1/libevdev-tweak-device.1*
 
 %changelog
+* Mon May 24 2021 Peter Hutterer <peter.hutterer@redhat.com> 1.10.0-1
+- libevdev 1.10.0 (#1963767)
+
 * Fri Nov 15 2019 Peter Hutterer <peter.hutterer@redhat.com> 1.8.0-1
 - libevdev 1.8.0 (#1728790)
 
